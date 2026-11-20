@@ -31,12 +31,15 @@ h1,h2,h3{font-weight:inherit}
 .burger[aria-expanded="true"]:before{transform:translateY(5px) rotate(45deg)}
 .burger[aria-expanded="true"]:after{transform:translateY(-5px) rotate(-45deg)}
 
-/* menú */
-.menu{position:fixed;inset:72px 0 0 0;background:var(--crema);z-index:39;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 72px;border-top:1px solid var(--tinta)}
+/* menú (panel a la derecha) */
+.menu{position:fixed;top:72px;right:0;bottom:0;width:min(600px,100%);background:var(--crema);border-left:1px solid var(--tinta);z-index:39;display:flex;flex-direction:column;justify-content:space-between;padding:48px 44px 44px;overflow-y:auto;animation:menuIn .28s ease}
 .menu[hidden]{display:none}
-.menu a{font-family:var(--serif);font-size:96px;line-height:1.08;border-bottom:1px solid var(--tinta);padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
-.menu a span{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.menu a[aria-current="page"]{font-style:italic}
+@keyframes menuIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.menu-links a{display:block;font-family:var(--sans);font-weight:300;font-size:92px;line-height:1.1;letter-spacing:-.025em}
+.menu-links a:hover,.menu-links a[aria-current="page"]{font-family:var(--serif);font-style:italic;letter-spacing:-.01em}
+.menu-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-family:var(--serif);font-size:21px;margin-top:48px}
+.menu-foot a{display:block;line-height:1.55}
+.menu-foot a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* botones */
 .pill{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--tinta);border-radius:999px;padding:17px 26px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;line-height:1;background:transparent;cursor:pointer;font-family:var(--sans)}
@@ -126,7 +129,9 @@ h1,h2,h3{font-weight:inherit}
  [style*="min-height:780px"]{min-height:440px!important}
  [style*="padding-left:32px"]{padding-left:0!important}
  .split>div:first-child{padding:60px var(--pad)!important}
- .menu a{font-size:52px}
+ .menu{padding:32px 20px}
+ .menu-links a{font-size:60px}
+ .menu-foot{grid-template-columns:1fr;gap:0;font-size:19px}
  .faq-q .serif{font-size:28px}
  .faqbig{display:none}
  .badge-hola{display:none!important}

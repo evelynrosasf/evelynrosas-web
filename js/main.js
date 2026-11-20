@@ -10,10 +10,10 @@ const EMAIL = 'hello@evelynrosas.me';
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     menu.hidden = !open;
-    document.body.style.overflow = open ? 'hidden' : '';
   };
   btn.addEventListener('click', () => set(menu.hidden));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
 })();
 
