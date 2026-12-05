@@ -32,7 +32,7 @@ h1,h2,h3{font-weight:inherit}
 .burger[aria-expanded="true"]:after{transform:translateY(-5px) rotate(-45deg)}
 
 /* menú (panel a la derecha) */
-.menu{position:fixed;top:72px;right:0;bottom:0;width:min(600px,100%);background:var(--crema);border-left:1px solid var(--tinta);z-index:39;display:flex;flex-direction:column;justify-content:space-between;padding:48px 44px 44px;overflow-y:auto;animation:menuIn .28s ease}
+.menu{position:fixed;top:72px;right:0;bottom:0;width:min(520px,100%);background:var(--crema);box-shadow:0 0 0 100vmax rgba(255,252,238,.62);z-index:39;display:flex;flex-direction:column;justify-content:space-between;padding:48px 44px 44px;overflow-y:auto;animation:menuIn .28s ease}
 .menu[hidden]{display:none}
 @keyframes menuIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
 .menu-links a{display:block;font-family:var(--sans);font-weight:300;font-size:92px;line-height:1.1;letter-spacing:-.025em}
