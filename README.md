@@ -39,5 +39,5 @@ Comprueba las IP en la guía oficial antes de configurarlas: https://docs.github
 
 - **Diseño:** cada página lleva su propio `<style>` (copiado del diseño del canvas) y `css/web.css` añade el menú, los enlaces y la versión móvil.
 - **Reservas:** todos los botones de Brand Therapy Call llevan a Calendly (https://calendly.com/evelynrosas/30min). En Contacto el calendario de Calendly va insertado.
-- **Formulario:** se envía a info@evelynrosas.me con FormSubmit (`data-endpoint` en `formulario.html`). La primera vez que alguien lo envíe, FormSubmit manda un correo a info@ para activarlo: hay que confirmarlo una sola vez.
+- **Formulario:** se envía a info@evelynrosas.me con FormSubmit (`data-endpoint` en `contacto.html`). La primera vez que alguien lo envíe, FormSubmit manda un correo a info@ para activarlo: hay que confirmarlo una sola vez.
 - **Instagram:** https://www.instagram.com/brandsandbites/
