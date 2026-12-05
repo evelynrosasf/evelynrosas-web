@@ -1,5 +1,5 @@
 // Evelyn Rosas — interacciones del sitio
-const EMAIL = 'hello@evelynrosas.me';
+const EMAIL = 'info@evelynrosas.me';
 
 /* Menú */
 (() => {
@@ -130,6 +130,7 @@ const EMAIL = 'hello@evelynrosas.me';
         if (!r.ok) throw new Error();
         form.reset();
         ok.textContent = '¡Gracias! Recibí tu mensaje y te respondo pronto.';
+        form.querySelector('button[type=submit]').disabled = true;
       } catch {
         ok.textContent = `No se pudo enviar. Escríbeme directamente a ${EMAIL}.`;
       }
@@ -149,3 +150,6 @@ const EMAIL = 'hello@evelynrosas.me';
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Nuevo mensaje desde la web')}&body=${encodeURIComponent(lines.join('\n'))}`;
   });
 })();
+
+/* Año del pie */
+document.querySelectorAll('#year').forEach((e) => { e.textContent = new Date().getFullYear(); });

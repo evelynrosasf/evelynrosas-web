@@ -35,10 +35,9 @@ Cada vez que subas un cambio a `main`, la web se actualiza sola.
 
 Comprueba las IP en la guía oficial antes de configurarlas: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 
-## Pendientes antes de lanzar
+## Cómo funciona
 
-- **Instagram:** los enlaces apuntan a `https://www.instagram.com/`. Cambia la URL por la de tu perfil en todas las páginas (busca `instagram.com`).
-- **Formulario:** ahora, al enviar, abre un correo ya redactado hacia hello@evelynrosas.me. Para recibir los mensajes directamente, crea un formulario gratis en Formspree (o similar) y pega su URL en `data-endpoint=""` dentro de `formulario.html`.
-- **Calendario:** "Confirmar reserva" abre un correo con la fecha y la hora elegidas. Para reservas automáticas, crea tu evento en Calendly o Cal.com y sustituye el botón (o el bloque `#cal` de `contacto.html`) por su código para incrustar.
-- **Correo hello@evelynrosas.me:** se contrata aparte (Google Workspace, Zoho, el proveedor del dominio…).
-- **Fotos:** la de Pastrypedia en Trabajo es provisional (croissants).
+- **Diseño:** cada página lleva su propio `<style>` (copiado del diseño del canvas) y `css/web.css` añade el menú, los enlaces y la versión móvil.
+- **Reservas:** todos los botones de Brand Therapy Call llevan a Calendly (https://calendly.com/evelynrosas/30min). En Contacto el calendario de Calendly va insertado.
+- **Formulario:** se envía a info@evelynrosas.me con FormSubmit (`data-endpoint` en `formulario.html`). La primera vez que alguien lo envíe, FormSubmit manda un correo a info@ para activarlo: hay que confirmarlo una sola vez.
+- **Instagram:** https://www.instagram.com/brandsandbites/
