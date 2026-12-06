@@ -72,3 +72,12 @@ button{font:inherit;color:inherit}
  .chips{gap:8px}
  [style*="border-radius:28px"]{border-radius:22px!important}
 }
+
+@media (max-width:820px){
+ /* logos: 3 arriba y 3 abajo */
+ [style*="flex:1;display:flex"]{display:grid!important;grid-template-columns:repeat(3,1fr);gap:32px 20px!important;align-items:center;justify-items:center;width:100%}
+ [style*="display:flex;align-items:center;gap:40px"]{flex-direction:column;align-items:flex-start!important;gap:28px!important}
+ [style*="flex:1;display:flex"] img{width:100%!important;max-width:104px!important;height:auto;max-height:60px;object-fit:contain}
+ /* tarjetas de Sobre mí con aire entre ellas */
+ [style*="repeat(3,1fr);column-gap:24px"]{row-gap:14px!important}
+}
