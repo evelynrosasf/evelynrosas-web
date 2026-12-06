@@ -153,3 +153,41 @@ const EMAIL = 'info@evelynrosas.me';
 
 /* Año del pie */
 document.querySelectorAll('#year').forEach((e) => { e.textContent = new Date().getFullYear(); });
+
+/* Aviso de cookies (Google Analytics solo con consentimiento) */
+(() => {
+  const KEY = 'er-cookies';
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const grant = (yes) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', { analytics_storage: yes ? 'granted' : 'denied' });
+    }
+  };
+  function show() {
+    if (document.getElementById('cookie-bar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'cookie-bar';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Aviso de cookies');
+    bar.innerHTML =
+      '<p>Uso cookies de analítica para saber cómo se usa la web y mejorarla. Solo se activan si las aceptas. <a href="politica-de-cookies.html">Más información</a></p>' +
+      '<div class="cb-actions"><button type="button" class="pill" data-c="no">Rechazar</button>' +
+      '<button type="button" class="pill fill" data-c="si">Aceptar</button></div>';
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-c]');
+      if (!b) return;
+      const yes = b.dataset.c === 'si';
+      save(yes ? 'si' : 'no');
+      grant(yes);
+      bar.remove();
+    });
+    document.body.appendChild(bar);
+  }
+  if (!read()) show();
+  document.querySelectorAll('[data-cookies-reset]').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    grant(false);
+    show();
+  }));
+})();
